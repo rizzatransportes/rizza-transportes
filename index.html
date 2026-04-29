@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizza Transportes — Sua Carga, Nossa Responsabilidade</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cinza: #3a3f4b;
+    --cinza-claro: #4e5566;
+    --azul-noite: #1a2744;
+    --azul: #1a4a8a;
+    --azul-claro: #5b9bd5;
+    --branco: #e8edf5;
+    --verde-wpp: #25d366;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #0f1420;
+    color: var(--branco);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(26, 39, 68, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(91,155,213,0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo .snowflake { font-size: 22px; color: var(--azul-claro); }
+
+  .nav-logo .brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--branco);
+    line-height: 1;
+  }
+
+  .nav-logo .sub {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--azul-claro);
+    font-weight: 600;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    color: rgba(232,237,245,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    transition: color .2s;
+  }
+
+  nav ul a:hover { color: var(--azul-claro); }
+
+  .nav-cta {
+    background: var(--verde-wpp);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    transition: transform .2s, box-shadow .2s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37,211,102,0.35) !important;
+    color: #fff !important;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 2.5rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0f1420 0%, #1a2744 50%, #0f1c35 100%);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(91,155,213,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,155,213,0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(26,74,138,0.4) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    z-index: 0;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .snowflake-deco {
+    position: absolute;
+    font-size: 14px;
+    color: rgba(91,155,213,0.2);
+    animation: drift 8s linear infinite;
+  }
+
+  @keyframes drift {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+    50% { opacity: 0.5; }
+    100% { transform: translateY(-80px) rotate(180deg); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    animation: fadeUp .8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(91,155,213,0.15);
+    border: 1px solid rgba(91,155,213,0.3);
+    color: var(--azul-claro);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .8s .1s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 8vw, 90px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero h1 span { color: var(--azul-claro); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(232,237,245,0.65);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  .btn-wpp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--verde-wpp);
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+
+  .btn-wpp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(37,211,102,0.45);
+  }
+
+  .btn-wpp svg { width: 22px; height: 22px; fill: #fff; }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid rgba(91,155,213,0.4);
+    color: var(--azul-claro);
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background .2s, border-color .2s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(91,155,213,0.1);
+    border-color: var(--azul-claro);
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: rgba(26,39,68,0.9);
+    border-top: 1px solid rgba(91,155,213,0.15);
+    border-bottom: 1px solid rgba(91,155,213,0.15);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--azul-claro);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(232,237,245,0.5);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ===== SERVICES ===== */
+  .section {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--azul-claro);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-title span { color: var(--azul-claro); }
+
+  .section-desc {
+    color: rgba(232,237,245,0.6);
+    font-size: 15px;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: rgba(26,39,68,0.6);
+    border: 1px solid rgba(91,155,213,0.12);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(91,155,213,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(26,74,138,0.3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(91,155,213,0.2);
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: rgba(232,237,245,0.55);
+    line-height: 1.6;
+  }
+
+  /* ===== WHY US ===== */
+  .why-section {
+    background: linear-gradient(135deg, rgba(26,39,68,0.8), rgba(15,20,32,0.9));
+    border-top: 1px solid rgba(91,155,213,0.1);
+    border-bottom: 1px solid rgba(91,155,213,0.1);
+    padding: 6rem 2.5rem;
+  }
+
+  .why-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .why-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(232,237,245,0.75);
+    line-height: 1.5;
+  }
+
+  .why-check {
+    width: 22px;
+    height: 22px;
+    background: rgba(26,74,138,0.4);
+    border: 1px solid var(--azul-claro);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--azul-claro);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .van-visual {
+    background: rgba(26,39,68,0.5);
+    border: 1px solid rgba(91,155,213,0.15);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .van-visual::before {
+    content: '❄';
+    position: absolute;
+    font-size: 120px;
+    color: rgba(91,155,213,0.04);
+    top: -10px;
+    right: -20px;
+  }
+
+  .van-emoji { font-size: 80px; display: block; margin-bottom: 1rem; }
+
+  .van-visual h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--branco);
+    margin-bottom: 0.5rem;
+  }
+
+  .van-visual p {
+    font-size: 13px;
+    color: rgba(232,237,245,0.5);
+    line-height: 1.6;
+  }
+
+  .van-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    background: rgba(26,74,138,0.3);
+    border: 1px solid rgba(91,155,213,0.25);
+    color: var(--azul-claro);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    padding: 6rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(26,74,138,0.25) 0%, transparent 70%);
+  }
+
+  .cta-section h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cta-section h2 span { color: var(--azul-claro); }
+
+  .cta-section p {
+    font-size: 15px;
+    color: rgba(232,237,245,0.6);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .cta-wpp {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--verde-wpp);
+    color: #fff;
+    text-decoration: none;
+    padding: 20px 44px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 10px 40px rgba(37,211,102,0.35);
+    position: relative;
+    animation: wppPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes wppPulse {
+    0%, 100% { box-shadow: 0 10px 40px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 10px 60px rgba(37,211,102,0.6); }
+  }
+
+  .cta-wpp:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(37,211,102,0.5);
+  }
+
+  .cta-wpp svg { width: 28px; height: 28px; fill: #fff; }
+
+  .cta-note {
+    margin-top: 1.2rem;
+    font-size: 12px;
+    color: rgba(232,237,245,0.35);
+    letter-spacing: 1px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0a0f1a;
+    border-top: 1px solid rgba(91,155,213,0.1);
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--azul-claro);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(232,237,245,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* ===== WPP FLOAT ===== */
+  .wpp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    width: 60px;
+    height: 60px;
+    background: var(--verde-wpp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    animation: wppFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes wppFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .wpp-float:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 10px 40px rgba(37,211,102,0.6);
+    animation: none;
+  }
+
+  .wpp-float svg { width: 32px; height: 32px; fill: #fff; }
+
+  .wpp-float::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,0.4);
+    animation: ring 2s ease-out infinite;
+  }
+
+  @keyframes ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .why-inner { grid-template-columns: 1fr; }
+    .stats-bar { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="snowflake">❄</span>
+    <div>
+      <div class="brand">RIZZA</div>
+      <div class="sub">TRANSPORTES</div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#por-que">Por que nós</a></li>
+    <li><a href="#contato" class="nav-cta">📱 Fale Conosco</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <!-- Snowflakes decorativos -->
+  <span class="snowflake-deco" style="left:15%;top:70%;animation-delay:0s">❄</span>
+  <span class="snowflake-deco" style="left:75%;top:80%;animation-delay:2s">❄</span>
+  <span class="snowflake-deco" style="left:50%;top:60%;animation-delay:4s;font-size:10px">❄</span>
+  <span class="snowflake-deco" style="left:30%;top:85%;animation-delay:1s;font-size:18px">❄</span>
+
+  <div class="hero-content">
+    <div class="hero-badge">❄ CARGA REFRIGERADA · ENTREGAS EM TODO O BRASIL</div>
+    <h1>SUA CARGA,<br><span>NOSSA</span><br>RESPONSABILIDADE</h1>
+    <p class="hero-sub">Transporte refrigerado com segurança, pontualidade e confiança. Atendemos empresas, comércios e indústrias em todo o Brasil.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5534992862729" target="_blank" class="btn-wpp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Solicitar Orçamento
+      </a>
+      <a href="#servicos" class="btn-outline">Ver Serviços ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">TEMPERATURA CONTROLADA</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24h</div>
+    <div class="stat-label">ATENDIMENTO VIA WHATSAPP</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">BR</div>
+    <div class="stat-label">ENTREGAS EM TODO O BRASIL</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">✔</div>
+    <div class="stat-label">SEGURANÇA E RESPONSABILIDADE</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="servicos">
+  <div class="section-tag">NOSSOS SERVIÇOS</div>
+  <h2 class="section-title">O que a <span>Rizza</span><br>oferece pra você</h2>
+  <p class="section-desc">Especialistas em transporte refrigerado, com frota preparada e equipe comprometida com a qualidade da sua entrega.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">❄</div>
+      <h3>CARGA REFRIGERADA</h3>
+      <p>Frota preparada para manter sua carga na temperatura ideal, do ponto de partida ao destino final.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡</div>
+      <h3>SEGURANÇA TOTAL</h3>
+      <p>Rastreamento e responsabilidade em cada entrega. Sua carga chega protegida e no prazo.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⏱</div>
+      <h3>PONTUALIDADE</h3>
+      <p>Compromisso real com horários e prazos. Pontualidade que você pode confiar sempre.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏭</div>
+      <h3>EMPRESAS E INDÚSTRIAS</h3>
+      <p>Atendemos empresas, comércios e indústrias de todos os tamanhos com soluções sob medida.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📍</div>
+      <h3>TODO O BRASIL</h3>
+      <p>Cobertura nacional completa. Sua carga chega a qualquer destino no Brasil com qualidade.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>ATENDIMENTO ÁGIL</h3>
+      <p>Suporte rápido via WhatsApp. Tire dúvidas, acompanhe entregas e solicite orçamentos na hora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="why-section" id="por-que">
+  <div class="why-inner">
+    <div>
+      <div class="section-tag">POR QUE ESCOLHER A RIZZA</div>
+      <h2 class="section-title">Confiança que<br><span>gera resultados</span></h2>
+      <ul class="why-list">
+        <li><span class="why-check">✓</span> Frota preparada exclusivamente para cargas refrigeradas</li>
+        <li><span class="why-check">✓</span> Equipe treinada e comprometida com cada entrega</li>
+        <li><span class="why-check">✓</span> Rastreamento em tempo real da sua carga</li>
+        <li><span class="why-check">✓</span> Atendimento personalizado para cada cliente</li>
+        <li><span class="why-check">✓</span> Experiência em rotas por todo o território nacional</li>
+        <li><span class="why-check">✓</span> Preço justo com qualidade garantida</li>
+      </ul>
+    </div>
+    <div class="van-visual">
+      <span class="van-emoji">🚐</span>
+      <h3>RIZZA TRANSPORTES</h3>
+      <p>Do ponto de partida ao destino final,<br>sempre com qualidade e compromisso.</p>
+      <div class="van-tags">
+        <span class="tag">❄ REFRIGERADO</span>
+        <span class="tag">📍 BRASIL</span>
+        <span class="tag">✔ SEGURO</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <h2>Fale com a<br><span>Rizza agora</span></h2>
+  <p>Solicite seu orçamento direto pelo WhatsApp. Rápido, fácil e sem complicação.</p>
+  <a href="https://wa.me/5534992862729?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20transporte%20refrigerado." target="_blank" class="cta-wpp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    34 99286-2729 — Chamar no WhatsApp
+  </a>
+  <div class="cta-note">WHATSAPP RIZZA TRANSPORTES · ATENDIMENTO RÁPIDO</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">❄ RIZZA TRANSPORTES</div>
+  <p>SUA CARGA, NOSSA RESPONSABILIDADE</p>
+  <p>© 2026 Rizza Transportes</p>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5534992862729?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento." target="_blank" class="wpp-float" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
